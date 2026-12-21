@@ -19,6 +19,12 @@ fn main(){
     let list=p.vec_pk.iter().map(|pt|pt.into_group()).collect::<Vec<_>>();
     let wit=Witness{index,opening:w[0]}; assert_eq!(list[index],gk.b*wit.opening);
     let msg=p.message.as_bytes();
+    // Untimed negative control with an independent test RNG, before warmup.
+    let mut control=StdRng::from_seed([0x45;32]);
+    let valid=Ring::prove(&mut control,&p1,&single).unwrap();
+    assert!(Ring::verify(&p1,&valid).unwrap());
+    let mut changed=p1.clone(); changed.message.push('!');
+    assert!(!Ring::verify(&changed,&valid).unwrap_or(false));
     println!("round,position,scheme,prove_ns,verify_ns,bytes");
     for round in -6i32..30 {
         let orders=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[1,0,2],[0,2,1]];

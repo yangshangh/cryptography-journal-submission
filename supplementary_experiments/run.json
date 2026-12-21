@@ -1,0 +1,41 @@
+{
+  "start": "2026-12-21T14:42:52.950786+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpu": 2,
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "GOMAXPROCS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "rust": "rustc 1.87.0-nightly (8c392966a 2025-03-01)\nbinary: rustc\ncommit-hash: 8c392966a013fd8a09e6b78b3c8d6e442bc278e1\ncommit-date: 2025-03-01\nhost: x86_64-pc-windows-msvc\nrelease: 1.87.0-nightly\nLLVM version: 20.1.0",
+  "cargo": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+  "source": "1f68517afbf35f410ccfbc0a585533358e3b3951",
+  "lock_sha256": "3e1268b3cc39a7b40e79ccf2a0f81be51634d45d42d9c4cb98adca60da1885ff",
+  "binaries": {
+    "one_signer.exe": {
+      "sha256": "be5a84f1ba0a4be6c373fbb5130a3c7ca95d57ece7f7e9c5e61270bb02b67742",
+      "start": "2026-12-21T14:43:21.744630+00:00",
+      "end": "2026-12-21T14:43:32.705092+00:00"
+    },
+    "ipa_pair.exe": {
+      "sha256": "fc32e8bb13183f6b7a3d0f3e95b412aa126b29f87cc816ad990ce1ff23be3e8a",
+      "start": "2026-12-21T14:43:44.820707+00:00",
+      "end": "2026-12-21T14:43:52.218821+00:00"
+    },
+    "paper_benchmark.exe": {
+      "sha256": "ab99c0a32f011950de2f77c5ddeea1a863ad703f02c12e55b0330c2f4756c363",
+      "start": "2026-12-21T14:43:56.527730+00:00",
+      "end": "2026-12-21T14:44:00.260652+00:00"
+    },
+    "range_pair.exe": {
+      "sha256": "19e3a1a74c498a4008b4da003d6d9a4ef1d7c4e86cc1eb7610188d89ae7d1594",
+      "start": "2026-12-21T14:44:05.368416+00:00",
+      "end": "2026-12-21T14:44:13.445629+00:00"
+    }
+  },
+  "status": "complete",
+  "end": "2026-12-21T14:44:16.441862+00:00"
+}

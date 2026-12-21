@@ -1,15 +1,30 @@
 # Additional experiments for Section 6.4
 
-Use the paper's source archive at `https://github.com/yangshangh/cryptography-journal-submission`, revision `1f68517afbf35f410ccfbc0a585533358e3b3951`. The harness reads its `code/inverse` and `code/gk15` folders and builds temporary copies. The locked inverse workspace supplies the shared dependencies. The stable build removes the unused nightly test declarations from `ringsignature/src/lib.rs`. Removing these declarations has no effect on the measured operations. The fourth experiment changes the outer weights in both temporary copies as detailed below. All seeds are for repeatable experiments only.
+Use the paper's source archive at `https://github.com/yangshangh/cryptography-journal-submission`, revision `1f68517afbf35f410ccfbc0a585533358e3b3951`. The harness reads its `code/inverse` and `code/gk15` folders and builds temporary copies. The locked inverse workspace supplies the shared dependencies. The driver removes unused nightly test declarations from the temporary library. The fourth experiment changes the outer weights in both temporary copies as detailed below. Fixed seeds are for measurement only.
 
-Run from this folder with Python 3.10+ and stable Rust. The second argument must name a new output directory. To use the checked-in measurements, run just the first command.
+## Windows reproduction
 
-```sh
-python3 summarize.py
-python3 reproduce.py /path/to/cryptography-journal-submission /tmp/ring-new-results
+From this directory, use Python 3.10 or newer with assertions enabled. The first two commands only read the supplied data and work without a Rust installation.
+
+```powershell
+python -X utf8 summarize.py
+python -X utf8 summarize.py recheck
 ```
 
-Recorded environment was Apple M4, macOS 15.6 arm64, rustc 1.99.0 (b940084d7), Cargo release, arkworks 0.4, secp256k1. Each process ran sequentially without CPU pinning or a fixed frequency. Each timed proof was verified. Each experiment has 30 measured observations per setting. Times in the raw files are nanoseconds except for the separate benchmark totals. The summary reports medians and inclusive, linearly interpolated IQRs in milliseconds. Negative rounds mark warmup. Reruns produce new timings.
+For a fresh run, use 64-bit Windows, Git, Rust with the MSVC target, the MSVC build tools and Windows SDK. Set `$src` to a clean checkout of the revision above. The output directory must be new. Use the nightly toolchain that reports `rustc 1.87.0-nightly (8c392966a 2025-03-01)` with `rustc -Vv`. The source archive pins `nightly-2025-03-02`. The local alias `nightly-x86_64-pc-windows-msvc` can point to a different compiler on another machine. Check the version before comparing runs.
+
+```powershell
+$src = 'C:\work\cryptography-journal-submission'
+$env:PYTHONUTF8 = '1'
+$env:RUSTUP_TOOLCHAIN = 'nightly-2025-03-02-x86_64-pc-windows-msvc'
+$env:CARGO_BUILD_JOBS = '4'
+rustc -Vv
+python -X utf8 reproduce.py $src ..\new-results
+```
+
+We ran two fresh builds on Windows 11 (build 26300), AMD Ryzen 9 7945HX (16 cores, 32 logical processors), 16 GB RAM, arkworks 0.4 and secp256k1. Cargo built for `x86_64-pc-windows-msvc` with `--locked --release` and cached dependencies (`CARGO_NET_OFFLINE=true`). The runner sets thread counts to one, serializes runs sharing the same temporary directory and sets affinity to logical processor 2 for each benchmark launch. Set `RING_CPU` to another available index if necessary. We did not fix CPU frequency. Each `run.json` records the compiler, source revision, lockfile hash, executable hashes and UTC times.
+
+Before warmup the single-signer harness checks that a valid inverse proof verifies and that changing the message causes rejection. Every timed proof is verified. Each configuration has 30 measured observations. Raw times are in nanoseconds except for the enclosing profile totals in milliseconds. Negative indices denote warmups. The profile has three initial unnumbered warmup pairs. We use inclusive, linearly interpolated quartiles. The summary reports the median (IQR) in milliseconds to three decimal places and ratios of unrounded medians to two decimal places, rounding ties away from zero.
 
 * `one_signer.rs` uses the original GK15 proving and verification functions and the inverse program's input builder. It fixes the same canonical 128-key ring, key generator and message across three cases. A single member signs using a GK15 opening-to-zero proof bound to that message and ring. The same member signs alone in the inverse proof and is one of four in the aggregate case. All six orders occur equally often, after six warmup rounds. Each system uses its own transcript. Length checks serialize only the transmitted points and scalars after verification. Results appear in `one_signer.csv`.
 * `ipa_pair.rs` alternates the order for 128 and 256 entries after four warmup pairs. Each pair uses a shared scalar binding, the same IPA code, unit base factors and fresh inputs with a common prefix. Sampling, input preparation and target construction are outside the timers. Results appear in `ipa_pair.csv`.
@@ -29,13 +44,6 @@ At 33 bytes per point and 32 per scalar, the first proof with V uses 20 points a
 
 ## Scope and independent rerun
 
-The code measures proof operations on local inputs. It excludes setup, key generation, signer communication and network latency. It does not reproduce the original Windows environment. The four experiments run separately. Tables 5–7 and the IPA paragraph use the first complete run of each experiment in this directory. The `recheck` directory contains a separate run of the full build and measurement sequence. These data were not pooled with the first runs. Timings vary with scheduling and frequency.
+The measurements cover local proof operations. They exclude setup, key generation, signer communication and network latency. Tables 5–7 and the isolated IPA comparison use the first complete Windows run. The separate `recheck/` directory contains all measurements from a fresh build with the same test inputs and settings. Neither run is pooled with the other or with the earlier measurements in Sections 6.1–6.3.
 
-
-To recompute the independent run, use the following command from this folder.
-
-```sh
-python3 summarize.py recheck
-```
-
-For Table 7, the first run gave median paired differences of 4.078 and 1.702 ms for generation and verification. The independent run gave 4.277 and 1.812 ms. Both operations had positive differences in all 30 pairs in each run. These results refer only to the specified inputs and platform. The scripts use fixed test seeds and are intended for measurement only.
+For Table 7, median paired differences were 5.530 ms for generation and 2.408 ms for verification. The range proof took longer in 28 of 30 pairs for each operation. In the second run the differences were 6.180 ms (29 positive pairs) and 2.310 ms (27 positive pairs), respectively. All signed differences enter the calculation.
