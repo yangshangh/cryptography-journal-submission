@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-26T05:15:01.644243+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpu": 2,
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "GOMAXPROCS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "rust": "rustc 1.87.0-nightly (8c392966a 2025-03-01)\nbinary: rustc\ncommit-hash: 8c392966a013fd8a09e6b78b3c8d6e442bc278e1\ncommit-date: 2025-03-01\nhost: x86_64-pc-windows-msvc\nrelease: 1.87.0-nightly\nLLVM version: 20.1.0",
+  "cargo": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+  "lock_sha256": "3e1268b3cc39a7b40e79ccf2a0f81be51634d45d42d9c4cb98adca60da1885ff",
+  "status": "complete",
+  "binary_sha256": "32393149e54aa983c7ab7dfbd437125cccb336e0fa3a2559eed88cfe1cb84992",
+  "end": "2026-12-26T05:16:25.734049+00:00"
+}

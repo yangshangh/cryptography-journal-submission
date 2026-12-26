@@ -22,6 +22,9 @@ for j,kind in enumerate(['prove','verify']):
     assert all(x[0]==kind for x in p[j::2]);rows=[[int(y)/Decimal(1000000) for y in x[1:]] for x in p[6+j::2]]
     print(kind,'outer, transcript, bases, IPA, other, sum of intervals (ms)')
     for col in list(zip(*rows))+[list(map(sum,rows))]: print(fmt(stats(col)))
+    if kind == 'prove':
+        shares = [100 * row[3] / sum(row) for row in rows]
+        print(f'Median IPA share of profiled generation time: {st.median(shares):.1f}%')
 y=data('one_signer.csv')[1:];assert len(y)==108
 for k in ['GK15-1','inverse-1','inverse-4']:
     z=[x for x in y if x[2]==k and int(x[0])>=0]
